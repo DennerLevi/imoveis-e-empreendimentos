@@ -1,0 +1,23 @@
+---
+import config from '../config';
+---
+
+<section id="faq" class="py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-sm font-medium text-dourado-fosco uppercase tracking-widest">FAQ</span>
+      <h2 class="font-serif text-4xl mt-2">Perguntas frequentes</h2>
+    </div>
+    <div class="space-y-4">
+      {config.faq.map(item => (
+        <details class="group bg-white border border-carvao/5 overflow-hidden">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-medium hover:bg-dourado-fosco/5 list-none">
+            {item.question}
+            <svg class="w-5 h-5 text-carvao/40 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-carvao/70 text-sm leading-relaxed">{item.answer}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

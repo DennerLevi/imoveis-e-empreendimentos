@@ -1,0 +1,21 @@
+---
+import config from '../config';
+import CtaButton from './CtaButton.astro';
+---
+
+<section id="contato" class="py-24 px-6 bg-carvao text-marfim">
+  <div class="max-w-4xl mx-auto text-center space-y-6">
+    <span class="text-sm font-medium text-dourado-fosco uppercase tracking-widest">Contato</span>
+    <h2 class="font-serif text-4xl md:text-5xl">Quer saber mais?</h2>
+    <p class="text-marfim/60 max-w-xl mx-auto">Solicite informações, agende uma visita ou baixe o material completo do empreendimento.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <CtaButton href={`https://wa.me/${config.contact.whatsapp}`} size="lg">Fale pelo WhatsApp</CtaButton>
+      <a href={`tel:${config.contact.phone}`} class="inline-flex items-center justify-center gap-2 border-2 border-marfim/30 text-marfim font-semibold px-8 py-4 hover:bg-marfim hover:text-carvao transition-all text-lg">
+        {config.contact.phone}
+      </a>
+    </div>
+    {config.property.conditions && (
+      <p class="text-marfim/40 text-xs mt-4">{config.property.conditions}</p>
+    )}
+  </div>
+</section>

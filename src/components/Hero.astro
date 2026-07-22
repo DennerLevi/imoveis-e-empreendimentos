@@ -1,0 +1,22 @@
+---
+import config from '../config';
+import CtaButton from './CtaButton.astro';
+---
+
+<section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-carvao/60 z-10"></div>
+  <div class="absolute inset-0 bg-[url('/hero-bg.jpg')] bg-cover bg-center" onerror="this.style.background='linear-gradient(135deg, #171717 0%, #A9854E 100%)'"></div>
+  <div class="relative z-20 text-center text-white px-6 max-w-4xl mx-auto space-y-6">
+    <span class="inline-block bg-dourado-fosco text-marfim text-sm font-semibold px-4 py-1.5 uppercase tracking-wider">{config.property.status}</span>
+    <h1 class="font-serif text-5xl md:text-7xl leading-tight">{config.property.name}</h1>
+    <p class="text-xl md:text-2xl text-white/80 font-serif">{config.property.tagline}</p>
+    <p class="text-white/60 max-w-2xl mx-auto">{config.property.city}</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+      <CtaButton href={`https://wa.me/${config.contact.whatsapp}`} size="lg">Solicitar informações</CtaButton>
+      <CtaButton href="#sobre" variant="outline" size="lg">Conhecer mais</CtaButton>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+  </div>
+</section>

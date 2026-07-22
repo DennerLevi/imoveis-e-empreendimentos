@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://imoveis-demo.vercel.app/sitemap.xml

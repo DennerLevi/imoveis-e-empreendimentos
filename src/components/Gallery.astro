@@ -1,0 +1,25 @@
+---
+import config from '../config';
+---
+
+<section id="galeria" class="py-24 px-6 bg-white/50">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-sm font-medium text-dourado-fosco uppercase tracking-widest">Galeria</span>
+      <h2 class="font-serif text-4xl md:text-5xl mt-2">Imagens do empreendimento</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {config.property.media.map(m => (
+        <figure class="group relative overflow-hidden aspect-[4/3]">
+          <img src={m.src} alt={m.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.style.display='none'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-carvao/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <div>
+              <p class="text-white text-sm">{m.caption}</p>
+              <span class="text-white/60 text-xs">{m.type === 'render' ? '🎨 Render' : m.type === 'illustration' ? '✏️ Ilustração' : '📷 Foto'}</span>
+            </div>
+          </div>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

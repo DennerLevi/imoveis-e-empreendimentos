@@ -1,0 +1,30 @@
+---
+import config from '../config';
+---
+
+<footer class="bg-carvao text-white/50 py-12 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h4 class="font-serif text-white text-lg mb-3">{config.property.name}</h4>
+        <p class="text-sm">{config.property.location}</p>
+      </div>
+      <div>
+        <h4 class="font-medium text-white mb-3">Responsável</h4>
+        <p class="text-sm">{config.responsible.name}</p>
+        <p class="text-xs">{config.responsible.credentials}</p>
+      </div>
+      <div>
+        <h4 class="font-medium text-white mb-3">Links</h4>
+        <ul class="space-y-1 text-sm">
+          <li><a href={`https://wa.me/${config.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a></li>
+          <li><a href={`mailto:${config.contact.email}`} class="hover:text-white transition-colors">{config.contact.email}</a></li>
+          <li><a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 text-xs text-center">
+      <p>&copy; {new Date().getFullYear()} {config.brand.developer}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>

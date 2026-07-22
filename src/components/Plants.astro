@@ -1,0 +1,28 @@
+---
+import config from '../config';
+---
+
+<section id="plantas" class="py-24 px-6 bg-marfim">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-sm font-medium text-dourado-fosco uppercase tracking-widest">Plantas</span>
+      <h2 class="font-serif text-4xl md:text-5xl mt-2">Tipologias</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      {config.property.plants.map(p => (
+        <div class="bg-white rounded-sm overflow-hidden shadow-sm">
+          <div class="aspect-[4/3] bg-carvao/5 overflow-hidden">
+            <img src={p.image} alt={p.name} class="w-full h-full object-contain p-4" loading="lazy" onerror="this.style.display='none'" />
+          </div>
+          <div class="p-6 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl">{p.name}</h3>
+              <span class="text-dourado-fosco font-bold">{p.areas}</span>
+            </div>
+            <p class="text-carvao/60 text-sm">{p.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

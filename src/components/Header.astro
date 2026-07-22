@@ -1,0 +1,22 @@
+---
+import config from '../config';
+import CtaButton from './CtaButton.astro';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-marfim/95 backdrop-blur-sm border-b border-carvao/5">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <span class="font-serif text-2xl font-bold">{config.brand.name}</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#sobre" class="hover:text-dourado-fosco transition-colors">O empreendimento</a>
+        <a href="#galeria" class="hover:text-dourado-fosco transition-colors">Galeria</a>
+        <a href="#plantas" class="hover:text-dourado-fosco transition-colors">Plantas</a>
+        <a href="#localizacao" class="hover:text-dourado-fosco transition-colors">Localização</a>
+        <a href="#faq" class="hover:text-dourado-fosco transition-colors">FAQ</a>
+      </nav>
+      <CtaButton href={`https://wa.me/${config.contact.whatsapp}`} size="sm">Fale conosco</CtaButton>
+    </div>
+  </div>
+</header>
